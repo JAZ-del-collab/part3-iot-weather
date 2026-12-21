@@ -1,4 +1,5 @@
 
+
 const axios = require("axios");
 
 let cachedData = null;
@@ -40,4 +41,3 @@ async function fetchWeather() {
 }
 
 module.exports = fetchWeather;
-exports = fetchWeather;
