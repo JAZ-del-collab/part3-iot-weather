@@ -1,5 +1,4 @@
 
-
 const axios = require("axios");
 
 let cachedData = null;
@@ -13,15 +12,33 @@ async function fetchWeather() {
     }
 
     try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=36.75&longitude=3.06&current=temperature_2m,relative_humidity_2m";
+        let temperature;
+        let humidity;
 
-        const response = await axios.get(url, {
-            timeout: 10000
-        });
+        try {
+            const response = await axios.get(
+                "https://api.open-meteo.com/v1/forecast?latitude=36.75&longitude=3.06&current=temperature_2m,relative_humidity_2m",
+                { timeout: 10000 }
+            );
+
+            temperature = response.data.current.temperature_2m;
+            humidity = response.data.current.relative_humidity_2m;
+
+        } catch (error) {
+            console.log("Open-Meteo unavailable. Trying backup API.");
+
+            const response = await axios.get(
+                "https://wttr.in/36.75,3.06?format=j1",
+                { timeout: 15000 }
+            );
+
+            temperature = Number(response.data.current_condition[0].temp_C);
+            humidity = Number(response.data.current_condition[0].humidity);
+        }
 
         cachedData = {
-            temperature: response.data.current.temperature_2m,
-            humidity: response.data.current.relative_humidity_2m,
+            temperature,
+            humidity,
             timestamp: new Date()
         };
 
@@ -30,13 +47,13 @@ async function fetchWeather() {
         return cachedData;
 
     } catch (error) {
+        console.error("Weather API error:", error.message);
+
         if (cachedData) {
-            console.log("Using cached weather data.");
             return cachedData;
         }
 
-        console.error("Weather API error:", error.message);
-        throw error;
+        throw new Error("Weather services are temporarily unavailable.");
     }
 }
 
