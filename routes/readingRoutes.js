@@ -7,22 +7,43 @@ const fetchWeather = require("../utils/fetchWeather");
 
 router.post("/fetch-now", async (req, res) => {
     try {
-        const data = await fetchWeather();
+        const latestReading = await Reading.findOne().sort({ timestamp: -1 });
 
-        const reading = new Reading(data);
+        if (
+            latestReading &&
+            Date.now() - new Date(latestReading.timestamp).getTime() < 15 * 60 * 1000
+        ) {
+            return res.status(200).json(latestReading);
+        }
 
-        await reading.save();
+        try {
+            const data = await fetchWeather();
+            const reading = new Reading(data);
+            await reading.save();
 
-        res.status(201).json(reading);
+            return res.status(201).json(reading);
+
+        } catch (error) {
+            console.error("Weather fetch failed:", error.message);
+
+            if (latestReading) {
+                console.log("Returning last saved weather reading.");
+                return res.status(200).json(latestReading);
+            }
+
+            return res.status(503).json({
+                error: "Weather service temporarily unavailable. No saved reading exists yet."
+            });
+        }
+
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return res.status(500).json({ error: error.message });
     }
 });
 
 router.get("/current", async (req, res) => {
     try {
         const reading = await Reading.findOne().sort({ timestamp: -1 });
-
         res.json(reading);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -46,7 +67,6 @@ router.get("/last24", async (req, res) => {
 router.get("/", async (req, res) => {
     try {
         const readings = await Reading.find().sort({ timestamp: -1 });
-
         res.json(readings);
     } catch (error) {
         res.status(500).json({ error: error.message });
