@@ -5,10 +5,22 @@
     box-sizing: border-box;
 }
 
+:root {
+    --cream: #F7F2E8;
+    --beige: #E8DDCA;
+    --sand: #C6AD8F;
+    --brown: #51483D;
+    --dark-brown: #382F27;
+    --muted: #887D70;
+    --white: #FFFCF7;
+    --border: #E5DACA;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #eef2f7;
-    color: #333;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.6;
 }
 
 .container {
@@ -20,21 +32,25 @@ body {
 h1 {
     text-align: center;
     margin-bottom: 30px;
-    color: #176b57;
+    color: var(--dark-brown);
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
 }
 
 .weather-card,
 .history {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
+    background: var(--white);
+    padding: 28px;
+    border-radius: 16px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(81, 72, 61, 0.06);
 }
 
 h2 {
     margin-bottom: 20px;
-    color: #176b57;
+    color: var(--brown);
+    font-size: 1.35rem;
 }
 
 .weather-info {
@@ -42,59 +58,90 @@ h2 {
     justify-content: space-around;
     text-align: center;
     margin: 30px 0;
+    gap: 20px;
 }
 
 .weather-info p {
     font-size: 30px;
     font-weight: bold;
     margin-top: 10px;
+    color: var(--dark-brown);
 }
 
 #timestamp {
     text-align: center;
     margin-bottom: 20px;
-    color: #777;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 button {
     display: block;
     margin: auto;
-    padding: 12px 25px;
-    background: #176b57;
-    color: white;
+    padding: 13px 28px;
+    background: var(--brown);
+    color: var(--white);
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
+    transition: background 0.25s, transform 0.25s;
 }
 
 button:hover {
-    background: #10503f;
+    background: var(--dark-brown);
+    transform: translateY(-2px);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
 th, td {
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
     text-align: center;
 }
 
 th {
-    background: #176b57;
-    color: white;
+    background: var(--beige);
+    color: var(--dark-brown);
+    font-weight: 600;
+}
+
+td {
+    color: var(--brown);
+}
+
+tr:hover td {
+    background: #FAF6EF;
 }
 
 @media (max-width: 600px) {
     .container {
         width: 95%;
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .weather-card,
+    .history {
+        padding: 18px;
     }
 
     .weather-info {
         gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .weather-info p {
+        font-size: 25px;
     }
 
     table {
