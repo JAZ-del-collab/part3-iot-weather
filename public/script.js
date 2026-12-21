@@ -61,8 +61,13 @@ document.getElementById("fetchBtn").addEventListener("click", async () => {
             method: "POST"
         });
 
+        const result = await response.text();
+
+        console.log("HTTP Status:", response.status);
+        console.log("Server response:", result);
+
         if (!response.ok) {
-            throw new Error("Failed to fetch weather");
+            throw new Error(result);
         }
 
         await refreshUI();
